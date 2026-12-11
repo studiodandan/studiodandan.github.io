@@ -76,6 +76,9 @@ STRINGS = {
         "no_video": "Your browser can't play this video.",
         "screens_head": "Screens",
         "screen_alt": "Screenshot",
+        "lb_prev": "Previous screenshot",
+        "lb_next": "Next screenshot",
+        "lb_close": "Close",
         "wall_head": "Every puzzle is a picture",
         "wall_body": "Solve one and its colours come back.",
         "privacy": "Privacy policy",
@@ -113,6 +116,9 @@ STRINGS = {
         "no_video": "이 브라우저에서는 영상을 재생할 수 없습니다.",
         "screens_head": "스크린샷",
         "screen_alt": "게임 화면",
+        "lb_prev": "이전 스크린샷",
+        "lb_next": "다음 스크린샷",
+        "lb_close": "닫기",
         "wall_head": "모든 판은 그림입니다",
         "wall_body": "풀면 그림에 색이 돌아옵니다.",
         "privacy": "개인정보처리방침",
@@ -150,6 +156,9 @@ STRINGS = {
         "no_video": "このブラウザでは動画を再生できません。",
         "screens_head": "スクリーンショット",
         "screen_alt": "ゲーム画面",
+        "lb_prev": "前のスクリーンショット",
+        "lb_next": "次のスクリーンショット",
+        "lb_close": "閉じる",
         "wall_head": "どの問題も一枚の絵",
         "wall_body": "解くと、絵に色が戻ります。",
         "privacy": "プライバシーポリシー",
@@ -421,16 +430,42 @@ def home(lang):
 <section class="band screens" id="screens">
 <h2>{esc(t['screens_head'])}</h2>
 <div class="grid">{shots}</div>
+{lightbox(t)}
 </section>
 <section class="wall" style="background-image:url({a}img/{lang}/8-pictures-1920.webp)">
 <div class="wall-card"><h2>{esc(t['wall_head'])}</h2><p>{esc(t['wall_body'])}</p></div>
 </section>
 </main>
 {footer(lang, home_url)}
+<script src="{a}shots.js" defer></script>
 </body>
 </html>
 """
     return head(lang, t["title"] if lang == "en" else f"{t['title']} (Nonogram Variants)", t["desc"], home_url) + "\n" + body
+
+
+# The screenshots open large in a dialog and step through one another (assets/shots.js). Without the
+# script each one is a plain link to its picture.
+ICONS = {
+    "prev": '<path d="M15 5l-7 7 7 7"/>',
+    "next": '<path d="M9 5l7 7-7 7"/>',
+    "close": '<path d="M6 6l12 12M18 6L6 18"/>',
+}
+
+
+def icon_button(cls, label, icon):
+    return (f'<button type="button" class="{cls}" aria-label="{esc(label)}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg></button>')
+
+
+def lightbox(t):
+    return f"""<dialog class="lightbox" aria-label="{esc(t['screens_head'])}">
+<img class="lb-img" alt="" draggable="false">
+{icon_button("lb-prev", t["lb_prev"], "prev")}
+{icon_button("lb-next", t["lb_next"], "next")}
+{icon_button("lb-close", t["lb_close"], "close")}
+<p class="lb-count" aria-live="polite"></p>
+</dialog>"""
 
 
 def privacy(lang):
@@ -471,7 +506,8 @@ def subset_font(src, dest, text, variable_weights=None):
     opts.layout_features = ["*"]
     opts.name_IDs = ["*"]
     opts.notdef_outline = True
-    font = TTFont(src)
+    # The source font's timestamp is kept, so a build that changes nothing leaves the fonts alone.
+    font = TTFont(src, recalcTimestamp=False)
     sub = subset.Subsetter(opts)
     sub.populate(text=text)
     sub.subset(font)
@@ -634,6 +670,7 @@ def main():
     # The game's stylesheet names its fonts from the root, so it is pointed at where they are now.
     css = (SRC / "site.css").read_text(encoding="utf-8").replace("url(/assets/", f"url({GAME_ASSETS}")
     write(GAME_OUT / "assets/site.css", css)
+    shutil.copyfile(SRC / "shots.js", GAME_OUT / "assets/shots.js")
     studio_assets(pages["index.html"])
 
     # Fonts: only the letters the pages use. Jost draws the logo and the Latin of the marks.
