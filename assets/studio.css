@@ -1,0 +1,22 @@
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff) format("woff");font-weight:800;font-display:block}
+@font-face{font-family:"Jost";src:url(/assets/fonts/jost.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0f1115);--card:light-dark(#ece9e1,#181b21);--ink:light-dark(#2b2b2b,#eceef2);--sub:light-dark(#57524b,#a9aeb8);--rule:light-dark(#d2cdc3,#2a2e36);--persimmon:light-dark(#e2601f,#ff8a4c)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 "Jost",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--persimmon);outline-offset:3px;border-radius:4px}
+main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:clamp(56px,12vh,120px) max(5vw,20px) 48px}
+.lockup{display:grid;justify-items:center;gap:clamp(18px,2.4vw,26px);margin:0 0 clamp(56px,10vh,96px)}
+.lockup svg{width:clamp(96px,14vw,132px);height:auto;display:block}
+.ink{fill:var(--ink)}.persimmon{fill:var(--persimmon)}
+.word{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,34px);line-height:.92;letter-spacing:-.01em;text-align:center;margin:0}
+.word span{display:block}
+h2{font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:0 0 16px}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.game{display:flex;gap:20px;align-items:center;padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--card);text-decoration:none}
+.game:hover{border-color:var(--sub)}
+.game img{width:72px;height:72px;border-radius:16px;flex:none}
+.game b{display:block;font-weight:400;font-size:22px;line-height:1.2}
+.game span{display:block;color:var(--sub);font-size:15px}
+footer{border-top:1px solid var(--rule);padding:24px max(5vw,20px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;color:var(--sub);font-size:15px}
+footer p{margin:0}
