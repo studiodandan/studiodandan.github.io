@@ -75,7 +75,6 @@ STRINGS = {
         "video": "NonoVariants-trailer",
         "youtube": "-1tblxOlu3Q",
         "play_trailer": "Play the trailer",
-        "yt_note": "Plays from YouTube.",
         "screens_head": "Screens",
         "screen_alt": "Screenshot",
         "lb_prev": "Previous screenshot",
@@ -117,7 +116,6 @@ STRINGS = {
         "video": "NonoVariants-trailer-ko",
         "youtube": "3Z4p18KXXok",
         "play_trailer": "트레일러 재생",
-        "yt_note": "YouTube에서 재생됩니다.",
         "screens_head": "스크린샷",
         "screen_alt": "게임 화면",
         "lb_prev": "이전 스크린샷",
@@ -159,7 +157,6 @@ STRINGS = {
         "video": "NonoVariants-trailer-ja",
         "youtube": "cwdlqldQ8Wc",
         "play_trailer": "トレーラーを再生",
-        "yt_note": "YouTube で再生されます。",
         "screens_head": "スクリーンショット",
         "screen_alt": "ゲーム画面",
         "lb_prev": "前のスクリーンショット",
@@ -458,8 +455,7 @@ def trailer(t, a):
 <img src="{a}video/{t['video']}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
 <span class="yt-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
 </a>
-</div>
-<p class="yt-note">{esc(t['yt_note'])}</p>"""
+</div>"""
 
 
 # The screenshots open large in a dialog and step through one another (assets/shots.js). Without the

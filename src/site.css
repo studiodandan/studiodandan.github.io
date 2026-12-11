@@ -81,7 +81,6 @@ p{margin:0 0 1em}
 .yt-button svg{width:40px;height:40px;fill:#fff;margin-left:5px}
 .yt-play:hover .yt-button,.yt-play:focus-visible .yt-button{background:rgb(20 20 19/.88);transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.yt-button{transition:none}}
-.trailer .yt-note{margin:-12px 0 0;font-size:14px;color:var(--sub)}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .shot{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:#f6f4ef}
 .shot img{transition:transform .25s ease}
