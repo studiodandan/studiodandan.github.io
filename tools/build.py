@@ -6,7 +6,7 @@ Writes, under docs/ (only it is served: tools/, src/ and brand/ stay in the repo
   index.html, assets/         the studio's page: the mark, its games, contact (studio_home below)
   nonovariants/               Nonogram Variants' page in English, ko/ and ja/, with its assets/: fonts cut
                               down to the letters the pages use, screenshots as WebP, and (with --video, or
-                              when missing) the trailers re-encoded for the web
+                              when missing) the trailers' posters; the trailers play from YouTube
   privacy/                    the privacy policy, English, ko/ and ja/ (it covers the game and this site)
   app-ads.txt, .nojekyll      AdMob reads app-ads.txt at the root of the stores' developer website
 
@@ -40,7 +40,7 @@ PRIVACY_PATH = "/privacy/"
 CONTACT = "hitel00000@gmail.com"
 # AdMob publisher ID (the game's app/build.gradle). Google's certification authority ID is fixed.
 ADMOB_PUB = "pub-2275249022034306"
-UPDATED = "2026-12-10"
+UPDATED = "2026-12-11"
 
 LANGS = ("en", "ko", "ja")
 SHOTS = ["2-sight", "3-neighbors", "5-arrows", "6-shape", "7-chaos", "4-complete", "9-daily", "10-endless"]
@@ -73,7 +73,9 @@ STRINGS = {
         ],
         "trailer_head": "Trailer",
         "video": "NonoVariants-trailer",
-        "no_video": "Your browser can't play this video.",
+        "youtube": "-1tblxOlu3Q",
+        "play_trailer": "Play the trailer",
+        "yt_note": "Plays from YouTube.",
         "screens_head": "Screens",
         "screen_alt": "Screenshot",
         "lb_prev": "Previous screenshot",
@@ -113,7 +115,9 @@ STRINGS = {
         ],
         "trailer_head": "트레일러",
         "video": "NonoVariants-trailer-ko",
-        "no_video": "이 브라우저에서는 영상을 재생할 수 없습니다.",
+        "youtube": "3Z4p18KXXok",
+        "play_trailer": "트레일러 재생",
+        "yt_note": "YouTube에서 재생됩니다.",
         "screens_head": "스크린샷",
         "screen_alt": "게임 화면",
         "lb_prev": "이전 스크린샷",
@@ -153,7 +157,9 @@ STRINGS = {
         ],
         "trailer_head": "トレーラー",
         "video": "NonoVariants-trailer-ja",
-        "no_video": "このブラウザでは動画を再生できません。",
+        "youtube": "cwdlqldQ8Wc",
+        "play_trailer": "トレーラーを再生",
+        "yt_note": "YouTube で再生されます。",
         "screens_head": "スクリーンショット",
         "screen_alt": "ゲーム画面",
         "lb_prev": "前のスクリーンショット",
@@ -194,7 +200,7 @@ PRIVACY = {
                 "The game is not directed at children under 13, and the developer does not knowingly collect information from them.",
             ]),
             ("This website", [
-                "This site uses no cookies and no analytics, and loads nothing from other sites. It is hosted on GitHub Pages; GitHub may log visitors' IP addresses for security, under the GitHub privacy statement.",
+                "This site uses no cookies and no analytics, and loads nothing from other sites until you play the trailer. The trailer is a YouTube video: when you press play, YouTube's player loads from youtube-nocookie.com, under Google's privacy policy. The site is hosted on GitHub Pages; GitHub may log visitors' IP addresses for security, under the GitHub privacy statement.",
             ]),
             ("Changes", [
                 "If this policy changes, the new version is posted on this page with a new date.",
@@ -226,7 +232,7 @@ PRIVACY = {
                 "이 게임은 만 13세 미만 아동을 대상으로 하지 않으며, 개발자는 아동의 정보를 알고서 수집하지 않습니다.",
             ]),
             ("이 웹사이트", [
-                "이 사이트는 쿠키와 분석 도구를 쓰지 않고, 다른 사이트에서 아무것도 불러오지 않습니다. GitHub Pages에서 호스팅되며, GitHub이 보안을 위해 방문자의 IP 주소를 GitHub 개인정보 처리방침에 따라 기록할 수 있습니다.",
+                "이 사이트는 쿠키와 분석 도구를 쓰지 않고, 트레일러를 재생하기 전에는 다른 사이트에서 아무것도 불러오지 않습니다. 트레일러는 YouTube 영상이라, 재생을 누르면 YouTube 플레이어를 youtube-nocookie.com에서 불러오며 Google의 개인정보처리방침이 적용됩니다. 사이트는 GitHub Pages에서 호스팅되며, GitHub이 보안을 위해 방문자의 IP 주소를 GitHub 개인정보 처리방침에 따라 기록할 수 있습니다.",
             ]),
             ("변경", [
                 "방침이 바뀌면 새 날짜와 함께 이 페이지에 올립니다.",
@@ -258,7 +264,7 @@ PRIVACY = {
                 "このゲームは 13 歳未満のお子さまを対象としておらず、開発者がお子さまの情報を意図して収集することはありません。",
             ]),
             ("このウェブサイト", [
-                "このサイトは Cookie や解析ツールを使わず、他のサイトから何も読み込みません。GitHub Pages でホストされており、GitHub がセキュリティのために訪問者の IP アドレスを GitHub のプライバシーに関する声明に従って記録することがあります。",
+                "このサイトは Cookie や解析ツールを使わず、トレーラーを再生するまでは他のサイトから何も読み込みません。トレーラーは YouTube の動画で、再生を押すと YouTube のプレーヤーを youtube-nocookie.com から読み込み、Google のプライバシーポリシーが適用されます。サイトは GitHub Pages でホストされており、GitHub がセキュリティのために訪問者の IP アドレスを GitHub のプライバシーに関する声明に従って記録することがあります。",
             ]),
             ("変更", [
                 "このポリシーを変更した場合は、新しい日付とともにこのページに掲載します。",
@@ -422,10 +428,7 @@ def home(lang):
 </section>
 <section class="band trailer" id="trailer">
 <h2>{esc(t['trailer_head'])}</h2>
-<video controls preload="none" playsinline poster="{a}video/{t['video']}.webp" width="1920" height="1080">
-<source src="{a}video/{t['video']}.mp4" type="video/mp4">
-<p>{esc(t['no_video'])}</p>
-</video>
+{trailer(t, a)}
 </section>
 <section class="band screens" id="screens">
 <h2>{esc(t['screens_head'])}</h2>
@@ -438,10 +441,25 @@ def home(lang):
 </main>
 {footer(lang, home_url)}
 <script src="{a}shots.js" defer></script>
+<script src="{a}trailer.js" defer></script>
 </body>
 </html>
 """
     return head(lang, t["title"] if lang == "en" else f"{t['title']} (Nonogram Variants)", t["desc"], home_url) + "\n" + body
+
+
+# The trailer is on YouTube (store/youtube.md in the game's repository). Until it is played the page
+# shows only its own poster and loads nothing from YouTube; a click puts YouTube's player in its place
+# (assets/trailer.js), or, without the script, opens the video on YouTube.
+def trailer(t, a):
+    vid = t["youtube"]
+    return f"""<div class="yt" data-id="{vid}" data-title="{esc(t['trailer_head'])}">
+<a class="yt-play" href="https://www.youtube.com/watch?v={vid}" aria-label="{esc(t['play_trailer'])}">
+<img src="{a}video/{t['video']}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+<span class="yt-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+</a>
+</div>
+<p class="yt-note">{esc(t['yt_note'])}</p>"""
 
 
 # The screenshots open large in a dialog and step through one another (assets/shots.js). Without the
@@ -537,19 +555,16 @@ def images(assets):
 
 
 def videos(assets, force):
+    """The trailers' posters: a frame of each, 4 s in. The videos themselves are on YouTube."""
     out = GAME_OUT / "assets/video"
     out.mkdir(parents=True, exist_ok=True)
     for lang in LANGS:
         name = STRINGS[lang]["video"]
-        mp4 = out / f"{name}.mp4"
-        if force or not mp4.exists():
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(assets / "trailer" / f"{name}.mp4"),
-                            "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p",
-                            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(mp4)], check=True)
         poster = out / f"{name}.webp"
         if force or not poster.exists():
             png = out / f"{name}.png"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "4", "-i", str(mp4), "-frames:v", "1", str(png)], check=True)
+            src = assets / "trailer" / f"{name}.mp4"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "4", "-i", str(src), "-frames:v", "1", str(png)], check=True)
             Image.open(png).convert("RGB").save(poster, "WEBP", quality=85, method=6)
             png.unlink()
 
@@ -651,7 +666,7 @@ def studio_assets(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--assets", default="D:/dev/nonovariants-assets")
-    ap.add_argument("--video", action="store_true", help="re-encode the trailers even if present")
+    ap.add_argument("--video", action="store_true", help="remake the trailer posters even if present")
     ap.add_argument("--no-images", action="store_true")
     args = ap.parse_args()
     assets = Path(args.assets)
@@ -671,6 +686,7 @@ def main():
     css = (SRC / "site.css").read_text(encoding="utf-8").replace("url(/assets/", f"url({GAME_ASSETS}")
     write(GAME_OUT / "assets/site.css", css)
     shutil.copyfile(SRC / "shots.js", GAME_OUT / "assets/shots.js")
+    shutil.copyfile(SRC / "trailer.js", GAME_OUT / "assets/trailer.js")
     studio_assets(pages["index.html"])
 
     # Fonts: only the letters the pages use. Jost draws the logo and the Latin of the marks.

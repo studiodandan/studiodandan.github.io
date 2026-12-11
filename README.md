@@ -18,12 +18,13 @@ Not served: `brand/` (the mark as SVG, avatars and the social preview; `brand/so
 The pages are generated; edit `tools/build.py` (text, layout, the studio page's CSS) or `src/site.css`
 (the game's page), then:
 
-    python tools/build.py              # pages, fonts, images; trailers only if missing
-    python tools/build.py --video      # also re-encode the trailers
+    python tools/build.py              # pages, fonts, images; trailer posters only if missing
+    python tools/build.py --video      # also remake the trailer posters
     python tools/build.py --no-images  # pages and fonts only
 
 It reads screenshots, capsules and trailers from `D:/dev/nonovariants-assets` (`--assets` to change).
-Needs Python with Pillow and fontTools, and ffmpeg for the trailers.
+Needs Python with Pillow and fontTools, and ffmpeg for the trailer posters. The trailers themselves are on
+YouTube (their ids are in `STRINGS`); the page loads YouTube's player only when the trailer is played.
 
 Preview: `python -m http.server 5175 --directory docs`, then http://localhost:5175/.
 
