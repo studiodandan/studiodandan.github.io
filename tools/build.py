@@ -1,8 +1,8 @@
-"""Builds Studio Dandan's site (studiodandan.github.io) into the repository root.
+"""Builds Studio Dandan's site (studiodandan.github.io) into docs/, the folder GitHub Pages serves.
 
     python tools/build.py [--assets D:/dev/nonovariants-assets] [--video] [--no-images]
 
-Writes:
+Writes, under docs/ (only it is served: tools/, src/ and brand/ stay in the repository):
   index.html, assets/         the studio's page: the mark, its games, contact (studio_home below)
   nonovariants/               Nonogram Variants' page in English, ko/ and ja/, with its assets/: fonts cut
                               down to the letters the pages use, screenshots as WebP, and (with --video, or
@@ -28,7 +28,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-OUT = ROOT
+OUT = ROOT / "docs"
 SITE = "https://studiodandan.github.io"
 # Where the game's page and its assets are served, and the privacy policy.
 GAME = "/nonovariants/"

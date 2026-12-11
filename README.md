@@ -1,15 +1,19 @@
 # Studio Dandan
 
-The studio's brand and its public site, served by GitHub Pages from the root of `main` as
+The studio's brand and its public site, served by GitHub Pages from `docs/` on `main` as
 https://studiodandan.github.io/ (the repository must be `studiodandan/studiodandan.github.io`).
+Pages settings: Deploy from a branch, `main`, `/docs`. Only `docs/` is served; `tools/`, `src/` and `brand/` are not.
+The repository is private until the game's pages go public, so Pages is off for now.
 
-| Path | What |
+| Served path (`docs/…`) | What |
 | --- | --- |
 | `/` | The studio's page: the mark, its games, contact |
 | `/nonovariants/` (`ko/`, `ja/`) | Nonogram Variants' introduction, with its own `assets/` |
 | `/privacy/` (`ko/`, `ja/`) | The privacy policy (the game on Steam and Google Play, and this site) |
 | `/app-ads.txt` | For AdMob: it must stay at the root of the stores' developer website |
-| `brand/` | The mark as SVG, avatars and the social preview (`brand/source/make.py` redraws the PNGs) |
+
+Not served: `brand/` (the mark as SVG, avatars and the social preview; `brand/source/make.py` redraws the PNGs),
+`src/` (the fonts, icon and game stylesheet the build starts from) and `tools/`.
 
 The pages are generated; edit `tools/build.py` (text, layout, the studio page's CSS) or `src/site.css`
 (the game's page), then:
@@ -21,9 +25,9 @@ The pages are generated; edit `tools/build.py` (text, layout, the studio page's 
 It reads screenshots, capsules and trailers from `D:/dev/nonovariants-assets` (`--assets` to change).
 Needs Python with Pillow and fontTools, and ffmpeg for the trailers.
 
-Preview: `python -m http.server 5175` in this folder, then http://localhost:5175/.
+Preview: `python -m http.server 5175 --directory docs`, then http://localhost:5175/.
 
 Fonts (Archivo, Jost, Zen Maru Gothic, Gowun Dodum) are under the SIL Open Font License; the
-licence is copied next to them (`assets/fonts/OFL.txt`, `nonovariants/assets/fonts/OFL.txt`).
+licence is copied next to them (`docs/assets/fonts/OFL.txt`, `docs/nonovariants/assets/fonts/OFL.txt`).
 
 Moved here on 2026-12-11 from the `nonovariants.github.io` folder, which was never published.
